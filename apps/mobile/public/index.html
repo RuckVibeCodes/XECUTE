@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>XECUTE</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .loading {
+      text-align: center;
+    }
+    .loading h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .loading p {
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading">
+    <h1>XECUTE</h1>
+    <p>Loading...</p>
+  </div>
+  <script>
+    // This file is only used during local development
+    // In production, the app loads from https://xecute.fit
+    if (window.location.hostname === 'localhost') {
+      document.querySelector('.loading p').textContent =
+        'Configure capacitor.config.ts to load from your development server';
+    }
+  </script>
+</body>
+</html>

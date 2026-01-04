@@ -2,26 +2,312 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Hide scrollbar for wheel picker */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Steel blue accent glow */
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  }
+  .glow-accent-strong {
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+  }
+
+  /* Subtle elevation for cards */
+  .card-elevated {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(56, 189, 248, 0.05);
+  }
+
+  /* Micro-interaction: scale on tap */
+  .tap-scale {
+    transition: transform 100ms ease-out;
+  }
+  .tap-scale:active {
+    transform: scale(0.97);
+  }
+
+  /* Button hover lift */
+  .hover-lift {
+    transition: filter 150ms ease, box-shadow 150ms ease;
+  }
+  .hover-lift:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 2px 12px rgba(56, 189, 248, 0.2);
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 150ms ease-out;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 400ms ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.15); }
+  50% { box-shadow: 0 0 30px rgba(56, 189, 248, 0.3); }
+}
+.animate-glow-pulse {
+  animation: glow-pulse 300ms ease-out;
+}
+
+/* Staggered list animation delays - more noticeable spacing */
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 75ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 225ms; }
+.stagger-5 { animation-delay: 300ms; }
+.stagger-6 { animation-delay: 375ms; }
+.stagger-7 { animation-delay: 450ms; }
+.stagger-8 { animation-delay: 525ms; }
+
+/* Skeleton shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(39 39 42) 25%,
+    rgb(63 63 70) 50%,
+    rgb(39 39 42) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Card interactive hover effect */
+.card-interactive {
+  transition: all 200ms ease;
+}
+.card-interactive:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(56, 189, 248, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Button press feedback */
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Checkbox check animation */
+@keyframes checkmark-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-checkmark {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: checkmark-draw 300ms ease-out forwards;
+}
+
+/* Score counter number animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-count-up {
+  animation: count-up 400ms ease-out forwards;
+}
+
+/* Smooth scale in animation */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-scale-in {
+  animation: scale-in 200ms ease-out forwards;
+}
+
+/* Bounce in for celebration elements */
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-bounce-in {
+  animation: bounce-in 400ms ease-out forwards;
+}
+
+/* Pulse for attention */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Progress bar fill animation */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+.animate-progress-fill {
+  animation: progress-fill 600ms ease-out forwards;
+}
+
+/* Slide in from bottom for modals */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-up {
+  animation: slide-up 300ms ease-out forwards;
+}
+
+/* Number tick animation for counters */
+@keyframes number-tick {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+.animate-number-tick {
+  animation: number-tick 150ms ease-out;
+}
+
+
+
+@layer base {
+  /* XECUTE uses dark mode only - black + steel blue color scheme */
+  :root {
+    /* Near-black background */
+    --background: 220 20% 4%;
+    --foreground: 210 20% 98%;
+
+    /* Cards slightly lighter than background */
+    --card: 220 15% 8%;
+    --card-foreground: 210 20% 98%;
+
+    /* Popovers/modals */
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 20% 98%;
+
+    /* Primary: Steel Blue */
+    --primary: 207 44% 49%;
+    --primary-foreground: 210 20% 98%;
+
+    /* Secondary: Dark slate */
+    --secondary: 215 20% 16%;
+    --secondary-foreground: 210 15% 85%;
+
+    /* Muted: Slate/gray for secondary text */
+    --muted: 215 15% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    /* Accent: Steel blue variant */
+    --accent: 207 35% 25%;
+    --accent-foreground: 210 20% 98%;
+
+    /* Destructive: Red for warnings only */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 207 44% 49%;
+
+    /* Charts: Steel blue palette (no green) */
+    --chart-1: 207 44% 55%;
+    --chart-2: 207 35% 45%;
+    --chart-3: 215 30% 35%;
+    --chart-4: 200 40% 50%;
+    --chart-5: 195 35% 40%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Dark class uses same values (app is dark-only) */
+  .dark {
+    --background: 220 20% 4%;
+    --foreground: 210 20% 98%;
+    --card: 220 15% 8%;
+    --card-foreground: 210 20% 98%;
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 207 44% 49%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 20% 16%;
+    --secondary-foreground: 210 15% 85%;
+    --muted: 215 15% 14%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 207 35% 25%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 207 44% 49%;
+    --chart-1: 207 44% 55%;
+    --chart-2: 207 35% 45%;
+    --chart-3: 215 30% 35%;
+    --chart-4: 200 40% 50%;
+    --chart-5: 195 35% 40%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
